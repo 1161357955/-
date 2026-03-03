@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة موارد بشرية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header class="header">
+        <div class="container-header">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <span>منصة موارد بشرية</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#dashboard" class="active">لوحة التحكم</a></li>
+                    <li><a href="#employees">الموظفون</a></li>
+                    <li><a href="#leaves">الإجازات</a></li>
+                    <li><a href="#salary">الرواتب</a></li>
+                    <li><a href="#attendance">الحضور</a></li>
+                    <li><a href="#reports">التقارير</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/40" alt="صورة المستخدم">
+                <span class="user-name">أحمد محمد</span>
+                <div class="dropdown-menu">
+                    <a href="#profile">الملف الشخصي</a>
+                    <a href="#settings">الإعدادات</a>
+                    <a href="#logout">تسجيل الخروج</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-item active" data-section="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>لوحة التحكم</span>
+            </div>
+            <div class="sidebar-item" data-section="employees">
+                <i class="fas fa-users"></i>
+                <span>إدارة الموظفين</span>
+            </div>
+            <div class="sidebar-item" data-section="leaves">
+                <i class="fas fa-calendar-alt"></i>
+                <span>إدارة الإجازات</span>
+            </div>
+            <div class="sidebar-item" data-section="attendance">
+                <i class="fas fa-clock"></i>
+                <span>سجل الحضور</span>
+            </div>
+            <div class="sidebar-item" data-section="salary">
+                <i class="fas fa-money-bill"></i>
+                <span>الرواتب والعلاوات</span>
+            </div>
+            <div class="sidebar-item" data-section="training">
+                <i class="fas fa-graduation-cap"></i>
+                <span>التدريب والتطوير</span>
+            </div>
+            <div class="sidebar-item" data-section="reports">
+                <i class="fas fa-file-chart-line"></i>
+                <span>التقارير</span>
+            </div>
+            <div class="sidebar-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- لوحة التحكم -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>لوحة التحكم</h1>
+                <p>مرحباً بك في منصة إدارة الموارد البشرية</p>
+            </div>
+
+            <!-- البطاقات الإحصائية -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon employees">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>إجمالي الموظفين</h3>
+                        <p class="stat-number">245</p>
+                        <small class="stat-change">↑ 5 هذا الشهر</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon present">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>الحاضرون اليوم</h3>
+                        <p class="stat-number">238</p>
+                        <small class="stat-change">97% الحضور</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon leave">
+                        <i class="fas fa-calendar-times"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>الإجازات النشطة</h3>
+                        <p class="stat-number">12</p>
+                        <small class="stat-change">في الشهر الحالي</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon salary">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>إجمالي الرواتب</h3>
+                        <p class="stat-number">1.2M</p>
+                        <small class="stat-change">للشهر الحالي</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الرسوم البيانية -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h2>توزيع الموظفين حسب الأقسام</h2>
+                    <canvas id="departmentChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>الحضور والغياب هذا الأسبوع</h2>
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- الأنشطة الأخيرة -->
+            <div class="recent-activities">
+                <h2>الأنشطة الأخيرة</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>تم تعيين موظف جديد: محمد علي</p>
+                            <small>قبل ساعة</small>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>تم الموافقة على إجازة: فاطمة أحمد</p>
+                            <small>قبل 3 ساعات</small>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-file-signature"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>تم توقيع العقد: سارة محمود</p>
+                            <small>قبل يوم</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- إدارة الموظفين -->
+        <section id="employees" class="section">
+            <div class="section-header">
+                <h1>إدارة الموظفين</h1>
+                <button class="btn btn-primary" onclick="openAddEmployeeModal()">
+                    <i class="fas fa-plus"></i> إضافة موظف جديد
+                </button>
+            </div>
+
+            <div class="filters-section">
+                <input type="text" placeholder="ابحث عن الموظفين..." class="search-box">
+                <select class="filter-select">
+                    <option>جميع الأقسام</option>
+                    <option>الموارد البشرية</option>
+                    <option>التسويق</option>
+                    <option>تكنولوجيا المعلومات</option>
+                    <option>المبيعات</option>
+                </select>
+            </div>
+
+            <table class="employees-table">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>المنصب</th>
+                        <th>القسم</th>
+                        <th>تاريخ التعيين</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="employee-info">
+                                <img src="https://via.placeholder.com/35" alt="">
+                                <span>أحمد محمد</span>
+                            </div>
+                        </td>
+                        <td>مدير الموارد البشرية</td>
+                        <td>الموارد البشرية</td>
+                        <td>01/01/2020</td>
+                        <td>ahmad@company.com</td>
+                        <td><span class="status-badge active">نشط</span></td>
+                        <td>
+                            <button class="btn-action" title="عرض"><i class="fas fa-eye"></i></button>
+                            <button class="btn-action" title="تعديل"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="employee-info">
+                                <img src="https://via.placeholder.com/35" alt="">
+                                <span>فاطمة أحمد</span>
+                            </div>
+                        </td>
+                        <td>متخصصة تسويق</td>
+                        <td>التسويق</td>
+                        <td>15/03/2021</td>
+                        <td>fatima@company.com</td>
+                        <td><span class="status-badge active">نشط</span></td>
+                        <td>
+                            <button class="btn-action" title="عرض"><i class="fas fa-eye"></i></button>
+                            <button class="btn-action" title="تعديل"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="employee-info">
+                                <img src="https://via.placeholder.com/35" alt="">
+                                <span>محمد علي</span>
+                            </div>
+                        </td>
+                        <td>مهندس برمجيات</td>
+                        <td>تكنولوجيا المعلومات</td>
+                        <td>20/06/2022</td>
+                        <td>mohammed@company.com</td>
+                        <td><span class="status-badge active">نشط</span></td>
+                        <td>
+                            <button class="btn-action" title="عرض"><i class="fas fa-eye"></i></button>
+                            <button class="btn-action" title="تعديل"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- إدارة الإجازات -->
+        <section id="leaves" class="section">
+            <div class="section-header">
+                <h1>إدارة الإجازات</h1>
+                <button class="btn btn-primary" onclick="openLeaveRequestModal()">
+                    <i class="fas fa-plus"></i> طلب إجازة جديدة
+                </button>
+            </div>
+
+            <div class="leaves-container">
+                <div class="leave-stats">
+                    <div class="leave-stat">
+                        <h3>إجازات سنوية</h3>
+                        <p><span class="used">10</span> / <span class="total">20</span> يوم</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="leave-stat">
+                        <h3>إجازات مرضية</h3>
+                        <p><span class="used">2</span> / <span class="total">10</span> أيام</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <div class="leave-stat">
+                        <h3>إجازات بدون راتب</h3>
+                        <p><span class="used">0</span> / <span class="total">5</span> أيام</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leave-requests">
+                    <h2>طلبات الإجازات</h2>
+                    <div class="leave-request-item pending">
+                        <div class="leave-date">
+                            <span class="date-range">15/03/2024 - 19/03/2024</span>
+                            <span class="duration">5 أيام</span>
+                        </div>
+                        <div class="leave-type">إجازة سنوية</div>
+                        <div class="leave-status">
+                            <span class="badge pending">قيد الانتظار</span>
+                        </div>
+                    </div>
+                    <div class="leave-request-item approved">
+                        <div class="leave-date">
+                            <span class="date-range">01/03/2024 - 02/03/2024</span>
+                            <span class="duration">يومان</span>
+                        </div>
+                        <div class="leave-type">إجازة مرضية</div>
+                        <div class="leave-status">
+                            <span class="badge approved">موافق عليها</span>
+                        </div>
+                    </div>
+                    <div class="leave-request-item rejected">
+                        <div class="leave-date">
+                            <span class="date-range">25/02/2024 - 28/02/2024</span>
+                            <span class="duration">4 أيام</span>
+                        </div>
+                        <div class="leave-type">إجازة سنوية</div>
+                        <div class="leave-status">
+                            <span class="badge rejected">مرفوضة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الحضور -->
+        <section id="attendance" class="section">
+            <div class="section-header">
+                <h1>سجل الحضور</h1>
+            </div>
+
+            <div class="attendance-filters">
+                <input type="date" class="date-input">
+                <select class="filter-select">
+                    <option>جميع الموظفين</option>
+                    <option>الموارد البشرية</option>
+                    <option>التسويق</option>
+                    <option>تكنولوجيا المعلومات</option>
+                </select>
+            </div>
+
+            <table class="attendance-table">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>وقت الحضور</th>
+                        <th>وقت المغادرة</th>
+                        <th>عدد الساعات</th>
+                        <th>الحالة</th>
+                        <th>الملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>أحمد محمد</td>
+                        <td>08:00 AM</td>
+                        <td>05:00 PM</td>
+                        <td>9 ساعات</td>
+                        <td><span class="status-badge present">حاضر</span></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>فاطمة أحمد</td>
+                        <td>08:15 AM</td>
+                        <td>05:30 PM</td>
+                        <td>9.25 ساعات</td>
+                        <td><span class="status-badge present">حاضر</span></td>
+                        <td>متأخرة بـ 15 دقيقة</td>
+                    </tr>
+                    <tr>
+                        <td>محمد علي</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td><span class="status-badge absent">غائب</span></td>
+                        <td>إجازة مرضية</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- الرواتب -->
+        <section id="salary" class="section">
+            <div class="section-header">
+                <h1>الرواتب والعلاوات</h1>
+                <button class="btn btn-primary" onclick="openPayrollModal()">
+                    <i class="fas fa-upload"></i> تحميل الرواتب
+                </button>
+            </div>
+
+            <div class="salary-info">
+                <div class="salary-card">
+                    <h3>راتبي</h3>
+                    <div class="salary-amount">8,500 ر.س</div>
+                    <div class="salary-details">
+                        <p>الراتب الأساسي: 8,000 ر.س</p>
+                        <p>البدلات: 500 ر.س</p>
+                    </div>
+                </div>
+            </div>
+
+            <table class="salary-table">
+                <thead>
+                    <tr>
+                        <th>الموظف</th>
+                        <th>المنصب</th>
+                        <th>الراتب الأساسي</th>
+                        <th>البدلات</th>
+                        <th>الخصومات</th>
+                        <th>الراتب النهائي</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>أحمد محمد</td>
+                        <td>مدير الموارد البشرية</td>
+                        <td>10,000</td>
+                        <td>1,500</td>
+                        <td>500</td>
+                        <td>11,000</td>
+                        <td><span class="status-badge paid">مدفوع</span></td>
+                    </tr>
+                    <tr>
+                        <td>فاطمة أحمد</td>
+                        <td>متخصصة تسويق</td>
+                        <td>7,000</td>
+                        <td>500</td>
+                        <td>300</td>
+                        <td>7,200</td>
+                        <td><span class="status-badge paid">مدفوع</span></td>
+                    </tr>
+                    <tr>
+                        <td>محمد علي</td>
+                        <td>مهندس برمجيات</td>
+                        <td>9,000</td>
+                        <td>1,000</td>
+                        <td>400</td>
+                        <td>9,600</td>
+                        <td><span class="status-badge pending">قيد الانتظار</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- التدريب والتطوير -->
+        <section id="training" class="section">
+            <div class="section-header">
+                <h1>التدريب والتطوير</h1>
+                <button class="btn btn-primary" onclick="openTrainingModal()">
+                    <i class="fas fa-plus"></i> برنامج تدريبي جديد
+                </button>
+            </div>
+
+            <div class="training-programs">
+                <div class="training-card">
+                    <h3>برنامج تطوير المهارات القيادية</h3>
+                    <p>برنامج تدريبي شامل لتطوير مهارات القيادة والإدارة</p>
+                    <div class="training-details">
+                        <span><i class="fas fa-calendar"></i> 01/04/2024</span>
+                        <span><i class="fas fa-users"></i> 25 موظف</span>
+                        <span><i class="fas fa-clock"></i> 40 ساعة</span>
+                    </div>
+                    <button class="btn btn-secondary">تفاصيل أكثر</button>
+                </div>
+                <div class="training-card">
+                    <h3>برنامج اللغة الإنجليزية</h3>
+                    <p>دورة تدريبية مكثفة لتحسين مهارات اللغة الإنجليزية</p>
+                    <div class="training-details">
+                        <span><i class="fas fa-calendar"></i> 15/03/2024</span>
+                        <span><i class="fas fa-users"></i> 15 موظف</span>
+                        <span><i class="fas fa-clock"></i> 60 ساعة</span>
+                    </div>
+                    <button class="btn btn-secondary">تفاصيل أكثر</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- التقارير -->
+        <section id="reports" class="section">
+            <div class="section-header">
+                <h1>التقارير</h1>
+                <button class="btn btn-primary" onclick="exportReport()">
+                    <i class="fas fa-download"></i> تصدير التقرير
+                </button>
+            </div>
+
+            <div class="report-filters">
+                <select class="filter-select">
+                    <option>اختر نوع التقرير</option>
+                    <option>تقرير الموظفين</option>
+                    <option>تقرير الرواتب</option>
+                    <option>تقرير الحضور</option>
+                    <option>تقرير الإجازات</option>
+                </select>
+                <input type="date" class="date-input">
+                <input type="date" class="date-input">
+            </div>
+
+            <div class="report-preview">
+                <h2>معاينة التقرير</h2>
+                <div class="report-content">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th colspan="2">تقرير الموظفين الشهري</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>إجمالي الموظفين</td>
+                                <td>245</td>
+                            </tr>
+                            <tr>
+                                <td>الموظفون الجدد</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td>الموظفون المستقيلون</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>نسبة الحضور</td>
+                                <td>97%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- الإعدادات -->
+        <section id="settings" class="section">
+            <div class="section-header">
+                <h1>الإعدادات</h1>
+            </div>
+
+            <div class="settings-groups">
+                <div class="settings-group">
+                    <h2>إعدادات النظام</h2>
+                    <div class="setting-item">
+                        <label>اسم الشركة</label>
+                        <input type="text" value="شركة النور للتطوير">
+                    </div>
+                    <div class="setting-item">
+                        <label>البريد الإلكتروني للدعم</label>
+                        <input type="email" value="support@company.com">
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h2>إعدادات الموارد البشرية</h2>
+                    <div class="setting-item">
+                        <label>عدد أيام الإجازة السنوية</label>
+                        <input type="number" value="20">
+                    </div>
+                    <div class="setting-item">
+                        <label>وقت الحضور</label>
+                        <input type="time" value="08:00">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة إضافة موظف جديد -->
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة موظف جديد</h2>
+                <button class="close-btn" onclick="closeModal('addEmployeeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="أدخل الاسم الكامل">
+                </div>
+                <div class="form-group">
+                    <label>المنصب</label>
+                    <input type="text" placeholder="أدخل المنصب">
+                </div>
+                <div class="form-group">
+                    <label>القسم</label>
+                    <select>
+                        <option>الموارد البشرية</option>
+                        <option>التسويق</option>
+                        <option>تكنولوجيا المعلومات</option>
+                        <option>المبيعات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" placeholder="أدخل البريد الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" placeholder="أدخل رقم الهاتف">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addEmployeeModal')">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveEmployee()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</body>
+</html>
